@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#05070d">
+<title>菜鸡耻辱</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%230b1220%27/%3E%3Ccircle cx=%2716%27 cy=%2714%27 r=%277%27 fill=%27%234dffc3%27/%3E%3Crect x=%279%27 y=%2722%27 width=%2714%27 height=%274%27 rx=%272%27 fill=%27%2354d7ff%27/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css?v=3.0">
+</head>
+<body>
+<svg style="display:none">
+  <symbol id="i-sword" viewBox="0 0 24 24"><path d="M14.5 3.5 20 9l-9.5 9.5L5 13l9.5-9.5Z"/><path d="M4 20l3.2-3.2M3 21l2-2"/><path d="M13 6.5 17.5 11"/></symbol>
+  <symbol id="i-team" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><circle cx="17" cy="9.5" r="2.4"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><path d="M16 14.5c2.6 0 4.5 1.6 4.5 4"/></symbol>
+  <symbol id="i-card" viewBox="0 0 24 24"><rect x="4" y="4" width="10" height="14" rx="2"/><path d="M10 7.5h4.5A2.5 2.5 0 0 1 17 10v10"/><path d="M9 11h3"/></symbol>
+  <symbol id="i-cam" viewBox="0 0 24 24"><path d="M4 8.5h3l1.5-2h7L17 8.5h3v10H4z"/><circle cx="12" cy="13" r="3.2"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M3 9a15 15 0 0 1 18 0"/><path d="M6.5 12.5a10 10 0 0 1 11 0"/><path d="M10 16a5 5 0 0 1 4 0"/><circle cx="12" cy="19" r="1"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2 5 14h6l-1 8 8-12h-6l1-8Z"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3Z"/></symbol>
+</svg>
+
+<div id="app">
+  <div class="aurora"><i></i><i></i><i></i></div>
+
+  <!-- 首页 -->
+  <section id="screen-home" class="screen on">
+    <header class="top">
+      <div class="brand">
+        <div class="logo">菜鸡<span>耻辱</span></div>
+        <div class="tagline">反王者荣耀 · 局域网照片乱斗</div>
+      </div>
+      <div class="top-right">
+        <div class="netbadge"><span class="dot bad" id="net-dot"></span><em>局域网</em></div>
+        <a id="back-home" class="back-home" href="https://lld09025.github.io/">
+          <svg viewBox="0 0 24 24" class="ic"><path d="M15 5l-7 7 7 7"/></svg>返回主站
+        </a>
+      </div>
+    </header>
+
+    <div class="hero card-box">
+      <label class="field"><span>你的昵称</span><input id="nick" maxlength="12" placeholder="给自己起个名字"></label>
+      <button id="btn-create-char" class="btn ghost wide char-btn">
+        <svg class="ic"><use href="#i-cam"/></svg>
+        <div class="cb-txt"><b>创建 / 修改角色</b><small id="home-char" class="charline">还没创建角色</small></div>
+        <svg class="ic arrow"><use href="#i-arrow"/></svg>
+      </button>
+    </div>
+
+    <div id="public-note" class="notice">
+      <b>公网版</b>：单人练习随便玩。联机是局域网玩法——手机浏览器不允许 https 页面连局域网服务，
+      要联机就用房主手机打印出来的局域网地址打开，或者装 Android 版。
+    </div>
+
+    <h3 class="sec">选择玩法</h3>
+    <div id="home-mode" class="modes"></div>
+
+    <div class="row">
+      <button id="btn-host" class="btn primary">
+        <svg class="ic"><use href="#i-bolt"/></svg><span>创建房间</span>
+      </button>
+      <div class="join">
+        <input id="join-code" maxlength="4" placeholder="房间号" inputmode="latin">
+        <button id="btn-join" class="btn">加入</button>
+      </div>
+    </div>
+    <div class="solo-row">
+      <button id="btn-solo" class="btn ghost solo-btn"><svg class="ic"><use href="#i-sword"/></svg>单人练习（不联网）</button>
+      <div class="diff" id="diff">
+        <button data-d="easy">简单</button><button data-d="normal" class="sel">普通</button><button data-d="hard">困难</button>
+      </div>
+    </div>
+    <p class="tip"><svg class="ic"><use href="#i-wifi"/></svg> 同一个 WiFi 下，朋友用浏览器打开这个网址就能一起玩</p>
+    <p class="srv-line">服务器 <b id="srv-host">-</b> <button id="btn-srv" class="mini">改</button>
+      <span class="ver">版本 <b id="ver">-</b></span></p>
+
+    <div class="steps">
+      <div class="step"><b>01</b><span>上传朋友全身照，自动抠图 + 抽象滤镜</span></div>
+      <div class="step"><b>02</b><span>点数内配属性与技能，有平衡提示</span></div>
+      <div class="step"><b>03</b><span>建房 → 朋友扫码进房 → 开打</span></div>
+    </div>
+    <a id="apk-link" class="apk-link"
+       href="https://github.com/LLD09025/LLD09025.github.io/releases/download/apk-caiji-3.0/caiji-3.0.apk">
+      下载 Android 版 · 125 KB · 离线也能玩
+    </a>
+  </section>
+
+  <!-- 创建角色 -->
+  <section id="screen-create" class="screen">
+    <header class="top"><button class="back" id="c-back">‹</button><div class="title">捏角色</div></header>
+    <div class="create">
+      <div class="c-left">
+        <div class="photo-drop" id="c-preview">
+          <div id="c-preview-inner"></div>
+          <input type="file" id="c-photo-input" accept="image/*" class="file-overlay">
+        </div>
+        <div class="rt-row two">
+          <button id="btn-retouch" class="mini rt-open">抠图不准？手动修</button>
+          <button id="btn-hero" class="mini hero-open">战国武将</button>
+          <button id="btn-crop" class="mini">裁切</button>
+        </div>
+        <div class="chaos-row">
+          <label for="c-chaos"><svg class="ic"><use href="#i-bolt"/></svg>抽象度 <b id="c-chaos-val">35</b></label>
+          <input type="range" id="c-chaos" min="0" max="100" value="35">
+        </div>
+        <label class="field"><span>角色名</span><input id="c-name" maxlength="12" placeholder="照片里的人叫什么"></label>
+        <div class="sec-title">属性</div>
+        <div id="c-stats" class="stats"></div>
+        <div id="c-budget" class="budget"></div>
+      </div>
+      <div class="c-right">
+        <div class="sec-title">元素 <small>按照片主色调推荐</small></div>
+        <div id="c-elements" class="chips"></div>
+        <div class="sec-title with-count">技能 <span id="c-skill-count"></span>
+          <button id="c-random" class="mini">按照片推荐</button></div>
+        <div id="c-skills" class="skill-grid"></div>
+      </div>
+    </div>
+    <footer class="create-foot">
+      <div id="c-warn" class="warns"></div>
+      <button id="c-save" class="btn primary wide">保存角色</button>
+    </footer>
+  </section>
+
+  <!-- 战国杀选将 -->
+  <section id="screen-select" class="screen">
+    <header class="top"><button class="back" id="sel-back">‹</button><div class="title">选将</div></header>
+    <div class="sel-wrap">
+      <div class="sel-side">
+        <div class="sel-label">你 · 出战</div>
+        <div id="sel-me" class="sel-me"></div>
+      </div>
+      <div class="sel-vs">对</div>
+      <div class="sel-side">
+        <div class="sel-label">对手</div>
+        <div id="sel-foe" class="sel-foe"></div>
+        <button id="sel-reroll" class="mini">换一个对手</button>
+      </div>
+    </div>
+    <p id="sel-tip" class="sel-tip"></p>
+    <div id="sel-grid" class="sel-grid"></div>
+    <button id="sel-start" class="btn primary wide">开始对局</button>
+  </section>
+
+  <!-- 房间 -->
+  <section id="screen-lobby" class="screen">
+    <header class="top"><button class="back" id="btn-leave">‹</button><div class="title">房间</div></header>
+    <div class="lobby">
+      <div class="code-box">
+        <div class="label">房间号</div>
+        <div id="lobby-code" class="code">----</div>
+        <div id="lobby-mode" class="mode-name"></div>
+        <img id="lobby-qr" class="qr" alt="扫码进房">
+      </div>
+      <div id="lobby-players" class="players"></div>
+      <p id="lobby-tip" class="tip"></p>
+      <div class="row">
+        <button id="btn-ready" class="btn">准备</button>
+        <button id="btn-start" class="btn primary">开始游戏</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 战斗 -->
+  <section id="screen-game" class="screen game">
+    <div id="game-hud">
+      <canvas id="cv"></canvas>
+
+      <div id="battle-hud">
+        <div class="hud-top">
+          <div id="hud-score" class="score"></div>
+          <div id="hud-timer" class="timer"></div>
+        </div>
+        <div class="hud-bottom">
+          <div class="bars">
+            <div class="hpbar"><div id="hud-hp"></div><span id="hud-hp-txt"></span></div>
+            <div class="enbar"><div id="hud-en"></div></div>
+          </div>
+          <div id="hud-skills" class="skills"></div>
+        </div>
+        <div id="hud-dead" class="dead"></div>
+      </div>
+
+      <div id="touch">
+        <div id="joy" class="joy"><div id="joy-knob" class="knob"></div></div>
+        <div class="btns">
+          <button id="btn-dash" class="rbtn dash">闪</button>
+          <div class="rcol">
+            <button id="btn-recall" class="rbtn recall">回城</button>
+            <button id="btn-heavy" class="rbtn heavy">重</button>
+            <button id="btn-atk" class="rbtn atk">打</button>
+          </div>
+        </div>
+      </div>
+
+      <button id="btn-quit" class="quit">✕</button>
+      <div id="card-ui"></div>
+      <div id="sgs-fx" class="sgs-fx"></div>
+      <div id="result"></div>
+    </div>
+  </section>
+
+  <div id="crop" class="crop">
+    <div class="crop-panel">
+      <div class="crop-head"><b>裁出人物</b><span>拖动方框，框住要变成角色的部分</span></div>
+      <div class="crop-stage">
+        <canvas id="crop-canvas"></canvas>
+      </div>
+      <div class="crop-tools">
+        <button id="crop-fit" class="mini">整个图片</button>
+        <button id="crop-person" class="mini">人物居中</button>
+        <button id="crop-reset" class="mini">重置</button>
+        <input type="range" id="crop-zoom" min="30" max="200" value="100">
+      </div>
+      <div class="crop-btns">
+        <button id="crop-cancel" class="btn">取消</button>
+        <button id="crop-ok" class="btn primary">用这个</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="retouch" class="retouch">
+    <div class="rt-panel">
+      <div class="rt-head">
+        <b>手动修图</b>
+        <span>擦掉多余背景，补回被误删的部分</span>
+      </div>
+      <div class="rt-stage"><canvas id="rt-canvas"></canvas></div>
+      <div class="rt-tools">
+        <button class="rt-mode sel" data-mode="erase">擦掉</button>
+        <button class="rt-mode" data-mode="restore">补回</button>
+        <label class="rt-size">笔刷 <input type="range" id="rt-size" min="6" max="80" value="28"></label>
+        <button id="rt-undo" class="mini">撤销</button>
+        <button id="rt-done" class="btn primary">完成</button>
+        <button id="rt-cancel" class="btn">取消</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="help" class="help">
+    <div class="help-panel">
+      <div class="heroes-head"><b>战国杀 · 规则</b><span>一分钟看懂</span></div>
+      <div class="help-body">
+        <p><b>目标</b>　把对方体力打到 0。手牌是你的兵力和计谋。</p>
+        <p><b>回合流程</b>　判定 → 摸 2 张 → 出牌 → 弃牌到体力上限。</p>
+        <p><b>每回合只能出 1 张【伐】</b>（装备秦弩后可连发）。够不到距离不能伐。</p>
+        <p><b>伐</b> 造成 1 点伤害，对方可出【避】抵消。<b>避</b> 只能用来响应。<b>药</b> 回 1 点体力，濒死时可自救。<b>誓师酒</b> 让下一张伐 +1。</p>
+        <p><b>锦囊</b>　毛遂自荐摸 2、鸡鸣狗盗拿对方一张、断粮道弃对方一张、叫阵互相出伐、合纵攻秦／弩阵齐射、歃血为盟回血、反间计／绝粮／火牛阵是判定牌。</p>
+        <p><b>装备</b>　武器给攻击范围，秦弩不限伐次数；鱼鳞阵判定红色当避；犀甲挡黑伐；驷马让别人算你 +1 距离，追风让你算别人 −1。</p>
+        <p><b>锁定技</b>　铁卫、谋略、韬略、鹰视、嗜血、回春、坚韧，自动触发，不用手动放。</p>
+        <p><b>势力克制</b>　秦→楚→齐→赵→魏→韩→燕→秦，克制方出【伐】伤害 +1。</p>
+      </div>
+      <button id="help-close" class="btn primary wide">知道了</button>
+    </div>
+  </div>
+
+  <div id="heroes" class="heroes">
+    <div class="heroes-panel">
+      <div class="heroes-head"><b>战国武将</b><span>直接用名将出阵，也可以再调</span></div>
+      <div id="heroes-grid" class="heroes-grid"></div>
+      <button id="heroes-close" class="btn">关闭</button>
+    </div>
+  </div>
+
+  <div id="dialog" class="dialog">
+    <div class="dlg-box">
+      <div class="dlg-title" id="dlg-title">确认</div>
+      <div class="dlg-text" id="dlg-text"></div>
+      <div class="dlg-btns">
+        <button id="dlg-cancel" class="btn">取消</button>
+        <button id="dlg-ok" class="btn primary">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+</div>
+<script type="module" src="js/main.js?v=3.0"></script>
+</body>
+</html>
